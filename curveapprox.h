@@ -78,7 +78,6 @@ struct token *infixa(const char *func, int *quantidade) {
         else if (func[i] == 'x') {
             expression[n].tipo = VARIAVEL;
             expression[n].simbolo = func[i];
-            expression[n].numero = 1;
             n++;
         }
 
@@ -99,15 +98,6 @@ struct token *infixa(const char *func, int *quantidade) {
             n++;
             i--;
 
-            if ((n == 0 || expression[n - 1].tipo != NUMERO) &&
-                func[i + 1] == 'x') {
-
-                expression[n].tipo = VARIAVEL;
-                expression[n].simbolo = 'x';
-                expression[n].numero = -1;
-                n++;
-                i++;
-            }
         }
 
         // Operadores e parênteses
@@ -215,7 +205,7 @@ double calcular(struct token *expression, int quantidade, double x) {
 
         // Variável x
         else if (expression[i].tipo == VARIAVEL) {
-            pilha[topo] = expression[i].numero * x;
+            pilha[topo] = x;
             topo++;
         }
 
@@ -237,6 +227,11 @@ double calcular(struct token *expression, int quantidade, double x) {
                     resultado = a * b;
                     break;
                 case '/':
+                    if (fabs(b) < 1e-12) {
+                        free(pilha);
+                        return NAN;
+                    }
+
                     resultado = a / b;
                     break;
                 case '^':
