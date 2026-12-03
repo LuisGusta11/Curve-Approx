@@ -253,17 +253,88 @@ double calcular(struct token *expression, int quantidade, double x) {
     return resultado;
 }
 
-struct point *lista_pontos(struct point *pontos, double passo, struct token *expression, int quantidade)
+struct point *lista_pontos(struct point *pontos, double passo, struct token *expression, int quantidade, int min, int max)
 {
     int i = 0;
 
-    for (double x = -10; x <= 10; x += passo) {
+    for (double x = min; x <= max; x += passo) {
         pontos[i].x = x;
         pontos[i].y = calcular(expression, quantidade, x);
         i++;
     }
 
     return pontos;
+}
+
+void list_points(char func[], int min, int max, double passo) {
+
+    int quantidade;
+    int quantidade_posfixa;
+
+    // Converte a expressão para tokens
+    struct token *expression = infixa(func, &quantidade);
+
+    if (expression == NULL) {
+        printf("Erro ao criar a expressão.\n");
+        return;
+    }
+
+    // Converte para pós-fixa
+    struct token *pos = posfixa(
+        expression,
+        quantidade,
+        &quantidade_posfixa
+    );
+
+    if (pos == NULL) {
+        printf("Erro ao converter expressão.\n");
+        free(expression);
+        return;
+    }
+
+    // Calcula quantidade de pontos
+    int quantidade_pontos = (int)((max - min) / passo) + 1;
+
+    struct point *pontos = malloc(
+        quantidade_pontos * sizeof(struct point)
+    );
+
+    if (pontos == NULL) {
+        printf("Erro ao alocar pontos.\n");
+        free(expression);
+        free(pos);
+        return;
+    }
+
+    // Gera os pontos
+    lista_pontos(
+        pontos,
+        passo,
+        pos,
+        quantidade_posfixa,
+        min,
+        max
+    );
+
+    FILE *fd =  fopen("Points.txt", "w");
+
+    if (fd == NULL) {
+        printf("Erro ao abrir o arquivo.\n");
+        free(pontos);
+        free(expression);
+        free(pos);
+        return;
+    }
+
+    for(int i = 0; i < quantidade_pontos; i++) {
+        fprintf(fd, "(X = %.6lf, Y = %.6lf)\n", pontos[i].x, pontos[i].y);
+    }
+
+    fclose(fd);
+
+    free(pontos);
+    free(expression);
+    free(pos);
 }
 
 void graphic(char func[], double passo) {
@@ -311,7 +382,9 @@ void graphic(char func[], double passo) {
         pontos,
         passo,
         pos,
-        quantidade_posfixa
+        quantidade_posfixa,
+        -10,
+        10
     );
 
     int largura = 1000;
