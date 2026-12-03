@@ -78,7 +78,36 @@ struct token *infixa(const char *func, int *quantidade) {
         else if (func[i] == 'x') {
             expression[n].tipo = VARIAVEL;
             expression[n].simbolo = func[i];
+            expression[n].numero = 1;
             n++;
+        }
+
+        // Número negativo
+        else if (func[i] == '-' && 
+            (n == 0 || expression[n - 1].tipo != NUMERO) && isdigit(func[i + 1])) {
+
+            int numero = 0;
+            i++;
+
+            while (isdigit(func[i])) {
+                numero = numero * 10 + (func[i] - '0');
+                i++;
+            }
+
+            expression[n].tipo = NUMERO;
+            expression[n].numero = -numero;
+            n++;
+            i--;
+
+            if ((n == 0 || expression[n - 1].tipo != NUMERO) &&
+                func[i + 1] == 'x') {
+
+                expression[n].tipo = VARIAVEL;
+                expression[n].simbolo = 'x';
+                expression[n].numero = -1;
+                n++;
+                i++;
+            }
         }
 
         // Operadores e parênteses
@@ -186,7 +215,7 @@ double calcular(struct token *expression, int quantidade, double x) {
 
         // Variável x
         else if (expression[i].tipo == VARIAVEL) {
-            pilha[topo] = x;
+            pilha[topo] = expression[i].numero * x;
             topo++;
         }
 
@@ -271,7 +300,9 @@ void graphic(char func[], double passo) {
     // Calcula quantidade de pontos
     int quantidade_pontos = (int)(20 / passo) + 1;
 
-    struct point *pontos = malloc(quantidade_pontos * sizeof(struct point));
+    struct point *pontos = malloc(
+        quantidade_pontos * sizeof(struct point)
+    );
 
     if (pontos == NULL) {
         printf("Erro ao alocar pontos.\n");
@@ -288,42 +319,57 @@ void graphic(char func[], double passo) {
         quantidade_posfixa
     );
 
-int largura = 1000, altura = 800;
+    int largura = 1000;
+    int altura = 800;
+
     InitWindow(largura, altura, "CurveApprox");
 
     int escala = 50;
+    float espessura = 3.0f;
 
-    while (!WindowShouldClose())
-    {
+    while (!WindowShouldClose()) {
+
         BeginDrawing();
 
         ClearBackground(RAYWHITE);
-        DrawLine( // eixo x
-            0,  // x inicial
-            altura / 2,    // y inicial
-            largura,  // x final
-            altura / 2,  // y final
-            BLACK // cor
-        );
-        DrawLine( // eixo y
-            largura / 2,  // x inicial
-            0,    // y inicial
-            largura / 2,  // x final
-            altura,  // y final
-            BLACK // cor
+
+        // Eixo x
+        DrawLine(
+            0,
+            altura / 2,
+            largura,
+            altura / 2,
+            BLACK
         );
 
+        // Eixo y
+        DrawLine(
+            largura / 2,
+            0,
+            largura / 2,
+            altura,
+            BLACK
+        );
+
+        // Desenha a curva
         for (int i = 0; i < quantidade_pontos - 1; i++) {
-            DrawLine(
-                largura / 2 + pontos[i].x * escala,
-                altura / 2 - pontos[i].y * escala,
 
-                largura / 2 + pontos[i + 1].x * escala,
-                altura / 2 - pontos[i + 1].y * escala,
+            DrawLineEx(
+                (Vector2) {
+                    largura / 2 + pontos[i].x * escala,
+                    altura / 2 - pontos[i].y * escala
+                },
 
-                RED
+                (Vector2) {
+                    largura / 2 + pontos[i + 1].x * escala,
+                    altura / 2 - pontos[i + 1].y * escala
+                },
+
+                espessura,
+                BLUE
             );
         }
+
         EndDrawing();
     }
 
@@ -332,6 +378,4 @@ int largura = 1000, altura = 800;
     free(expression);
     free(pos);
     free(pontos);
-
 }
-

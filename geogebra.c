@@ -2,7 +2,7 @@
 
 int main(void)
 {
-    graphic("x^2 + 2*x", 0.01);
+    graphic("-1*x^3 + 2*x - 1 / 2", 0.01);
 
     return 0;
 }
