@@ -365,11 +365,6 @@ double calculate_expression(char func[], double x) {
 
     double result = calcular(pos, quantidade_posfixa, x);
 
-    printf("=============================\n");
-    printf("F(%.2lf) = %.3lf\n", x, result);
-    printf("=============================\n");
-
-
     free(pos);
     free(expression);
     return result;
