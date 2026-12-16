@@ -232,8 +232,7 @@ A implementação atual reconhece os seguintes elementos:
 Um programa principal (`main.c`) pode utilizar as funções da biblioteca da seguinte maneira:
 
 ```c
-#include <stdio.h>
-#include "graphic.h"
+#include "curveapprox.h"
 
 int main() {
     double resultado = calculate_expression("x^2 + 2*x - 4", 3);
@@ -248,7 +247,7 @@ int main() {
 }
 ```
 
-*Observação: `graphic.h` representa o cabeçalho da biblioteca, caso o código seja separado em arquivos `.c` e `.h`.*
+*Observação: `curveapprox.h` representa o cabeçalho da biblioteca, caso o código seja separado em arquivos `.c` e `.h`.*
 
 ## Tecnologias utilizadas
 
