@@ -337,6 +337,44 @@ void list_points(char func[], int min, int max, double passo) {
     free(pos);
 }
 
+double calculate_expression(char func[], double x) {
+
+    int quantidade;
+    int quantidade_posfixa;
+
+    // Converte a expressão para tokens
+    struct token *expression = infixa(func, &quantidade);
+
+    if (expression == NULL) {
+        printf("Erro ao criar a expressão.\n");
+        return NAN;
+    }
+
+    // Converte para pós-fixa
+    struct token *pos = posfixa(
+        expression,
+        quantidade,
+        &quantidade_posfixa
+    );
+
+    if (pos == NULL) {
+        printf("Erro ao converter expressão.\n");
+        free(expression);
+        return NAN;
+    }
+
+    double result = calcular(pos, quantidade_posfixa, x);
+
+    printf("=============================\n");
+    printf("F(%.2lf) = %.3lf\n", x, result);
+    printf("=============================\n");
+
+
+    free(pos);
+    free(expression);
+    return result;
+}
+
 void graphic(char func[], double passo) {
 
     int quantidade;
