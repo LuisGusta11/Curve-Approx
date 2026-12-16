@@ -1,1 +1,0 @@
-gcc -Wall geogebra.c -o geo -lraylib -lm -lGL -lpthread -ldl -lrt -lX11
