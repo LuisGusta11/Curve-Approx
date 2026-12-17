@@ -15,7 +15,7 @@ A separação entre interpretação de expressões, avaliação matemática, ger
 Para compilar o projeto, utilize o seguinte comando no terminal:
 
 ```bash
-gcc -Wall main.c -o main -lraylib -lm -lGL -lpthread -ldl -lrt -lX11
+gcc main.c curveapprox.o -o main -lraylib -lm -lGL -lpthread -ldl -lrt -lX11
 ```
 
 **Entendendo os parâmetros:**
