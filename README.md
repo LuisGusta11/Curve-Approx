@@ -23,6 +23,7 @@ gcc main.c curveapprox.o -o main -lraylib -lm -lGL -lpthread -ldl -lrt -lX11
 - `gcc`: compilador utilizado para compilar o código em C.
 - `-Wall`: habilita os principais avisos do compilador, ajudando a identificar possíveis problemas no código.
 - `main.c`: arquivo principal do programa.
+- `curveapprox.o: fornece a implementação das funções da biblioteca durante a compilação do programa principal.
 - `-o main`: define o nome do executável gerado como `main`.
 - `-lraylib`: vincula a biblioteca Raylib, utilizada para a renderização gráfica.
 - `-lm`: vincula a biblioteca matemática padrão do C, necessária para operações como `pow()` e `fabs()`.
